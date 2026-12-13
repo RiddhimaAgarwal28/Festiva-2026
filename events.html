@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Events | Festiva 2026</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            FESTIVA<span>26.</span>
+        </a>
+
+        <nav id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <a href="register.html" class="register-btn">Register Now ↗</a>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    </header>
+
+
+    <!-- EVENTS HERO -->
+
+    <section class="events-hero">
+
+        <p class="section-tag">FESTIVA 2026 / EVENT DIRECTORY</p>
+
+        <h1>
+            FIND YOUR<br>
+            <span>EVENT.</span>
+        </h1>
+
+        <p>
+            Discover competitions, showcase your talent
+            and find your place at Festiva 2026.
+        </p>
+
+    </section>
+
+
+    <!-- EVENT SEARCH AND FILTER -->
+
+    <section class="events-section">
+
+        <div class="events-toolbar">
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search events..."
+                >
+            </div>
+
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Technical">Technical</option>
+                <option value="Cultural">Cultural</option>
+                <option value="E-Gaming">E-Gaming</option>
+                <option value="Literary">Literary</option>
+                <option value="Photography">Photography</option>
+            </select>
+
+        </div>
+
+
+        <div class="events-result">
+            <p id="eventCount">Loading events...</p>
+        </div>
+
+
+        <!-- EVENTS WILL BE DISPLAYED HERE -->
+
+        <div class="events-grid" id="eventsContainer">
+
+        </div>
+
+        <p id="noEvents" class="no-events" style="display:none;">
+            No events found. Try another search!
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <h2>FESTIVA<span>26.</span></h2>
+                <p>
+                    The Other Dimension.<br>
+                    Where creativity meets innovation.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>EXPLORE</h3>
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="schedule.html">Schedule</a>
+            </div>
+
+            <div class="footer-college">
+                <h3>ORGANISED AT</h3>
+                <p>ABES Engineering College</p>
+                <p>Ghaziabad, Uttar Pradesh</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 FESTIVA. ALL RIGHTS RESERVED.</p>
+            <p>MADE FOR THE LOVE OF CREATIVITY.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

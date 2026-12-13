@@ -6,6 +6,37 @@ function toggleMenu() {
     }
 }
 
+// FESTIVAL COUNTDOWN
+
+let festivalDate = new Date("January 25, 2027 00:00:00").getTime();
+
+function updateCountdown() {
+    let now = new Date().getTime();
+    let distance = festivalDate - now;
+
+    if (distance <= 0) {
+        document.querySelector(".countdown-section").innerHTML =
+            "<h3>FESTIVA 2026 HAS BEGUN!</h3>";
+        clearInterval(countdownInterval);
+        return;
+    }
+
+    let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    let minutes = Math.floor((distance / (1000 * 60)) % 60);
+    let seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("days").innerText = String(days).padStart(2, "0");
+    document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+    document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+}
+
+if (document.querySelector(".countdown-section")) {
+    updateCountdown();
+    let countdownInterval = setInterval(updateCountdown, 1000);
+}
+
 // HOMEPAGE ANNOUNCEMENTS
 let announcements = [
     {
@@ -81,6 +112,13 @@ let events = [
         description: "Capture creative moments and showcase your photography skills.",
         symbol: "◉",
         style: "list-photo"
+    },
+    {
+    name: "Pitch Point",
+    category: "Business",
+    description: "Present your business ideas, showcase innovation and pitch your startup concepts.",
+    symbol: "↗",
+    style: "list-business"
     }
 ];
 
@@ -111,17 +149,17 @@ function displayEvents() {
             let card = document.createElement("div");
             card.className = "list-event-card";
             card.innerHTML = `
-                <div class="list-event-top ${event.style}">
-                    <span>${event.category.toUpperCase()}</span>
-                    <strong>${event.symbol}</strong>
-                </div>
-                <div class="list-event-content">
-                    <h3>${event.name}</h3>
-                    <p>${event.description}</p>
-                    <a href="register.html">
-                        REGISTER NOW ↗
-                    </a>
-                </div>
+            <div class="list-event-top ${event.style}">
+            <span>${event.category.toUpperCase()}</span>
+            <strong>${event.symbol}</strong>
+            </div>
+            <div class="list-event-content">
+            <h3>${event.name}</h3>
+            <p>${event.description}</p>
+            <a href="register.html">
+            REGISTER NOW ↗
+            </a>
+            </div>
             `;
             eventsContainer.appendChild(card);
         }
@@ -359,3 +397,61 @@ if (contactForm) {
         }
     });
 }
+
+// Back to Top Button
+const backToTop = document.createElement("button");
+
+backToTop.innerHTML = "↑";
+backToTop.id = "backToTop";
+backToTop.title = "Back to Top";
+
+document.body.appendChild(backToTop);
+
+// Show button when scrolling
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 300) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+});
+
+// Scroll smoothly to top
+backToTop.addEventListener("click", function () {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+// Scroll Reveal Animation
+const revealElements = document.querySelectorAll(
+    ".featured-card, .list-event-card"
+);
+
+const revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(function (element) {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+});
+
+// FAQ Accordion
+let faqQuestions = document.querySelectorAll(".faq-question");
+
+faqQuestions.forEach(function(question) {
+    question.addEventListener("click", function() {
+        let currentItem = this.parentElement;
+
+        currentItem.classList.toggle("active");
+    });
+});
